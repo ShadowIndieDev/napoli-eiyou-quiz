@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f5eddf">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>キッチンナポリ えいようクイズ</title>
-<link rel="stylesheet" href="style.css?v=1.2">
+<link rel="stylesheet" href="style.css?v=1.3">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -22,7 +22,21 @@
 <div id="sync-status" class="sync-status" role="status"></div>
 
 <main id="game" class="content active">
-    <div id="play-screen" class="play">
+    <div id="start-screen" class="start">
+        <div class="start-brand"><i></i><span>キッチンナポリ</span></div>
+        <h1 class="start-title">えいようクイズ</h1>
+        <p class="start-lead">たべものは なにいろの なかま？</p>
+        <div class="start-groups">
+            <div class="group group-red"><img id="start-icon-red" alt=""><b>あか</b><span>からだを つくる</span></div>
+            <div class="group group-yellow"><img id="start-icon-yellow" alt=""><b>きいろ</b><span>ちからを くれる</span></div>
+            <div class="group group-green"><img id="start-icon-green" alt=""><b>みどり</b><span>からだを まもる</span></div>
+        </div>
+        <p id="start-count" class="start-count"></p>
+        <button id="start-btn" class="primary start-btn">はじめる <span>▶</span></button>
+        <div id="start-key" class="finish-key">（Enter・Space・Shift でも はじまるよ）</div>
+    </div>
+
+    <div id="play-screen" class="play" hidden>
         <section class="dish">
             <p class="eyebrow">なにいろの なかま？</p>
             <div id="food-name-display">よみこみ中…</div>
@@ -112,6 +126,6 @@
 
 </main>
 
-<script src="app.js?v=1.2"></script>
+<script src="app.js?v=1.3"></script>
 </body>
 </html>

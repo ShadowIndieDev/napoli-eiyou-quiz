@@ -38,7 +38,7 @@ function saveQuiz(change) {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(quiz)); storageOK = true; setStatus(''); }
     catch { storageOK = false; setStatus('この端末に保存できません。閉じると消えるので、共有コードで控えを作ってください。', true); }
     renderSettings();
-    initGame();
+    showStart();
     return true;
 }
 
@@ -46,7 +46,7 @@ let tab = 'game';
 function switchTab(t) {
     tab = t;
     ['game', 'settings'].forEach(id => { $(id).classList.toggle('active', id === t); $('tab-' + id).classList.toggle('active', id === t); });
-    if (t === 'settings') renderSettings(); else initGame();
+    if (t === 'settings') renderSettings(); else showStart();
 }
 
 function applyIcons() { const ic = icons(); ['red', 'yellow', 'green'].forEach(c => $('icon-img-' + c).src = ic[c]); }
@@ -106,7 +106,7 @@ function initGame() {
     applyIcons();
     questionHistory = []; currentAnswered = false; currentFood = null; remainingFoods = [];
     updateBackButton();
-    $('play-screen').hidden = false; $('finish-screen').hidden = true;
+    $('start-screen').hidden = true; $('play-screen').hidden = false; $('finish-screen').hidden = true;
     const active = current().foods.filter(f => f.isActive !== false);
     if (!active.length) {
         $('food-name-display').textContent = current().foods.length ? 'しゅつだいが すべて オフ になっています。' : 'クイズは まだ ありません。';
@@ -117,6 +117,16 @@ function initGame() {
     }
     remainingFoods = [...active];
     nextQuestion();
+}
+// v1.3 開始画面：タイトル・3つのなかま・問題の数。「はじめる」かEnter・Space・Shiftで1問目へ。
+function showStart() {
+    applyIcons();
+    questionHistory = []; currentAnswered = false; currentFood = null; remainingFoods = [];
+    for (const c of ['red', 'yellow', 'green']) $('start-icon-' + c).src = icons()[c];
+    const n = current().foods.filter(f => f.isActive !== false).length;
+    $('start-count').textContent = n ? `ぜんぶで ${n}もん` : (current().foods.length ? 'しゅつだいが すべて オフ になっています。設定で チェックを 入れてください。' : 'クイズは まだ ありません。設定から 登録してください。');
+    $('start-btn').disabled = !n; $('start-key').hidden = !n;
+    $('start-screen').hidden = false; $('play-screen').hidden = true; $('finish-screen').hidden = true;
 }
 function nextQuestion() {
     if (currentFood && currentAnswered) questionHistory.push(currentFood);
@@ -153,6 +163,7 @@ judgeButtons().forEach(b => b.onclick = () => checkAnswer(b.dataset.color));
 $('next-btn').onclick = nextQuestion;
 $('back-btn').onclick = goBackQuestion;
 $('replay-btn').onclick = initGame;
+$('start-btn').onclick = () => { if (!$('start-btn').disabled) initGame(); };
 $('tab-game').onclick = () => switchTab('game');
 $('tab-settings').onclick = () => switchTab('settings');
 
@@ -227,17 +238,18 @@ $('share-import').onclick = async () => {
 };
 
 window.addEventListener('keydown', e => {
-    if (tab !== 'game' || e.target?.closest?.('input, select, textarea')) return;
+    if (tab !== 'game' || e.repeat || e.target?.closest?.('input, select, textarea')) return;
     const k = e.key === 'Enter' ? 'red' : (e.key === ' ' || e.code === 'Space') ? 'yellow' : e.key === 'Shift' ? 'green' : null;
     if (!k) return;
+    if (!$('start-screen').hidden) { e.preventDefault(); if (!$('start-btn').disabled) initGame(); return; }
     if (!$('finish-screen').hidden) { e.preventDefault(); initGame(); return; }
     if (!currentFood) return;
     e.preventDefault();
     if ($('next-btn').classList.contains('show')) nextQuestion(); else checkAnswer(k);
 });
 // ほかのタブ・ウィンドウで直した時は、こちらも読み直す。
-window.addEventListener('storage', e => { if (e.key !== STORE_KEY) return; try { quiz = clean(JSON.parse(e.newValue || 'null') || {}); } catch { return; } renderSettings(); initGame(); });
+window.addEventListener('storage', e => { if (e.key !== STORE_KEY) return; try { quiz = clean(JSON.parse(e.newValue || 'null') || {}); } catch { return; } renderSettings(); showStart(); });
 
 if (!storageOK) setStatus('この端末に保存できません。閉じると消えるので、共有コードで控えを作ってください。', true);
-renderSettings(); initGame();
+renderSettings(); showStart();
 })();
