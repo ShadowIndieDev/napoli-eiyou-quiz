@@ -27,11 +27,7 @@ button:disabled { cursor: not-allowed; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: .08em; white-space: nowrap; }
 .brand i { width: 30px; height: 20px; background: linear-gradient(90deg, #36705c 33%, #fff8ea 33% 66%, #be503b 66%); box-shadow: 0 0 0 1px #29443418; }
 .brand b { font-size: 15px; letter-spacing: .04em; background: var(--green); color: #fffbed; padding: 4px 12px; border-radius: 4px 14px 4px 4px; }
-.day-tabs { display: flex; gap: 8px; margin: 0 auto; }
-.day-tab { position: relative; width: 58px; height: 50px; border-radius: 14px; background: #fffaf0d9; border: 2px solid var(--line); color: var(--ink); font: 800 22px var(--font); }
-.day-tab.active { background: var(--green); border-color: var(--green); color: #fffbed; }
-.day-tab .today { position: absolute; left: 50%; bottom: -11px; transform: translateX(-50%); font-size: 11px; font-weight: 700; background: var(--yellow); color: #3a2c10; border-radius: 9px; padding: 1px 7px; white-space: nowrap; }
-.mode-tabs { display: flex; gap: 6px; }
+.mode-tabs { display: flex; gap: 6px; margin-left: auto; }
 .tab-button { padding: 8px 18px; border-radius: 20px; background: #fffaf0b3; color: var(--muted); font-weight: 700; font-size: 16px; }
 .tab-button.active { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 2px var(--line); }
 .sync-status { min-height: 1.3em; font-size: 14px; color: var(--muted); padding: 2px 3.5%; }
@@ -98,7 +94,7 @@ button:disabled { cursor: not-allowed; }
 .setting-form { background: #f7f0e2; padding: 16px 20px 20px; border-radius: 4px 22px 4px 4px; }
 .setting-label { display: block; font-size: 16px; font-weight: 700; margin-top: 10px; }
 .label-red { color: var(--red); } .label-yellow { color: #a87412; } .label-green { color: var(--basil); }
-.setting-form input[type="text"], .setting-form select, .api-box input, .share-box textarea { width: 100%; font: 17px var(--font); padding: 10px 12px; margin: 5px 0; border-radius: 8px; border: 1px solid #cbbfa6; background: #fffdf8; color: var(--ink); }
+.setting-form input[type="text"], .setting-form select, .share-box textarea { width: 100%; font: 17px var(--font); padding: 10px 12px; margin: 5px 0; border-radius: 8px; border: 1px solid #cbbfa6; background: #fffdf8; color: var(--ink); }
 .share-box textarea { height: 86px; font-family: Consolas, monospace; font-size: 14px; resize: vertical; }
 .add-btn { width: 100%; margin-top: 10px; padding: 12px 18px; border-radius: 4px 18px 4px 4px; background: var(--green); color: #fffbed; font-size: 17px; font-weight: 700; }
 .add-btn:hover { background: var(--green-dark); }
@@ -118,13 +114,10 @@ button:disabled { cursor: not-allowed; }
 .empty-list { color: var(--muted); padding: 8px 0; }
 .note { font-size: 15px; color: #59604f; margin: 6px 0; }
 .share-gap { margin-top: 22px; }
-.api-box { margin-top: 26px; padding: 12px 18px; border-radius: 10px; background: #f2ece0; }
-.api-box summary { cursor: pointer; font-weight: 700; }
 
 /* せまい画面では縦に並べる */
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
     .tabs { flex-wrap: wrap; justify-content: center; }
-    .day-tabs { margin: 0; order: 3; width: 100%; justify-content: center; }
     .play { grid-template-columns: 1fr; min-height: 0; }
     .plate { width: min(70vw, 360px); }
 }
