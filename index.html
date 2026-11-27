@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#f5eddf">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>キッチンナポリ えいようクイズ</title>
+<link rel="stylesheet" href="style.css?v=1.0">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="tabs">
+    <div class="brand"><i></i><span>キッチンナポリ</span><b>えいようクイズ</b></div>
+    <div class="day-tabs" id="day-tabs" role="tablist" aria-label="ようび"></div>
+    <div class="mode-tabs">
+        <button class="tab-button active" id="tab-game" data-tab="game">あそぶ</button>
+        <button class="tab-button" id="tab-settings" data-tab="settings">設定</button>
+    </div>
+</header>
+<div id="sync-status" class="sync-status" role="status"></div>
+
+<main id="game" class="content active">
+    <div id="play-screen" class="play">
+        <section class="dish">
+            <p class="eyebrow">なにいろの なかま？</p>
+            <div id="food-name-display">よみこみ中…</div>
+            <div id="food-display" class="plate">
+                <img id="food-image" alt="たべもの" hidden>
+            </div>
+        </section>
+
+        <section class="answers">
+            <div id="message-area" role="status" aria-live="polite"></div>
+            <div class="button-container" id="button-container">
+                <button class="judge-btn btn-red" data-color="red">
+                    <img id="icon-img-red" class="button-icon" alt="あかのイラスト">
+                    <span class="judge-text"><span class="judge-name">あか</span><span class="role-hint">（からだをつくる）</span></span>
+                    <span class="key-hint">Enter</span>
+                </button>
+                <button class="judge-btn btn-yellow" data-color="yellow">
+                    <img id="icon-img-yellow" class="button-icon" alt="きいろのイラスト">
+                    <span class="judge-text"><span class="judge-name">きいろ</span><span class="role-hint">（ちからをくれる）</span></span>
+                    <span class="key-hint">Space</span>
+                </button>
+                <button class="judge-btn btn-green" data-color="green">
+                    <img id="icon-img-green" class="button-icon" alt="みどりのイラスト">
+                    <span class="judge-text"><span class="judge-name">みどり</span><span class="role-hint">（からだをまもる）</span></span>
+                    <span class="key-hint">Shift</span>
+                </button>
+            </div>
+            <button id="next-btn" class="primary">つぎへ！</button>
+            <button id="back-btn" class="back-btn" disabled>↶ １つもどる</button>
+        </section>
+    </div>
+
+    <div id="finish-screen" class="finish" hidden>
+        <p class="eyebrow">できあがり！</p>
+        <div class="finish-message">すごいね！<br>ぜんもんせいかい！🎉</div>
+        <div class="finish-submessage">みんなで たのしく<br>いただきます！🍽️</div>
+        <button class="replay-btn primary" id="replay-btn">さいしょから プレイ <span>↺</span></button>
+        <div class="finish-key">（なにか キーをおしても はじまるよ）</div>
+    </div>
+</main>
+
+<main id="settings" class="content">
+    <h2 id="settings-title">月曜日のクイズ</h2>
+
+    <h3>献立（食べ物）を追加</h3>
+    <div class="setting-form">
+        <span class="setting-label">名前</span>
+        <input type="text" id="new-name" maxlength="40" placeholder="例: トマト（画面には、このとおりに出ます）">
+        <span class="setting-label">画像のURL（https://〜）</span>
+        <input type="text" id="new-url" placeholder="例: https://...">
+        <span class="setting-label">グループ</span>
+        <select id="new-color">
+            <option value="red">赤（体をつくる）</option>
+            <option value="yellow">黄（力をくれる）</option>
+            <option value="green">緑（体を守る）</option>
+        </select>
+        <button class="add-btn" id="add-food">追加する</button>
+    </div>
+
+    <h3>登録リスト（チェックを外すと出題されません）</h3>
+    <div id="food-list"></div>
+
+    <h3>ボタンのイラスト（この曜日）</h3>
+    <div class="setting-form">
+        <span class="setting-label label-red">赤のイラストURL</span>
+        <input type="text" id="setting-icon-red" placeholder="画像のURL（空なら 🥩）">
+        <span class="setting-label label-yellow">黄のイラストURL</span>
+        <input type="text" id="setting-icon-yellow" placeholder="画像のURL（空なら 🍙）">
+        <span class="setting-label label-green">緑のイラストURL</span>
+        <input type="text" id="setting-icon-green" placeholder="画像のURL（空なら 🥦）">
+        <button class="add-btn" id="save-icons">イラストを保存する</button>
+    </div>
+
+    <h3>データの共有（共有コード）</h3>
+    <div class="setting-form share-box">
+        <p class="note">この曜日の献立を、チャット・メールなどに貼り付けて送れる共有コードにします。</p>
+        <button class="add-btn" id="share-make">共有コードを作る</button>
+        <textarea id="share-code-output" readonly placeholder="ここに共有コードが表示されます。"></textarea>
+        <button class="add-btn secondary" id="share-copy">共有コードをコピー</button>
+        <p id="share-status" class="note"></p>
+
+        <p class="note share-gap">送られてきた共有コードを下に貼り付けると、この曜日に読み込みます（上書き）。</p>
+        <textarea id="import-data-text" placeholder="ここに共有コードを貼り付けてください"></textarea>
+        <button class="add-btn danger" id="share-import">データを読み込む（上書き）</button>
+    </div>
+
+    <details class="api-box" id="api-box">
+        <summary>保存先の設定（はじめの1回だけ）</summary>
+        <p class="note">保存先のURLがこのページに入っていない時だけ、Apps Script のウェブアプリのURLを入れます。</p>
+        <input type="text" id="api-url" placeholder="https://script.google.com/macros/s/…/exec">
+        <button class="add-btn" id="api-save">この端末で使う</button>
+        <p class="note share-gap">他の端末には、下の「保存先つきのURL」を送ります。そのURLを開くだけで、その端末でも同じクイズが出ます（設定は要りません）。</p>
+        <input type="text" id="open-link" readonly placeholder="保存先を入れると、ここにURLが出ます">
+        <button class="add-btn secondary" id="open-link-copy">保存先つきのURLをコピー</button>
+    </details>
+</main>
+
+<script src="config.js?v=1.0"></script>
+<script src="app.js?v=1.0"></script>
+</body>
+</html>
