@@ -143,7 +143,7 @@ function checkAnswer(color) {
         $('next-btn').textContent = remainingFoods.length ? 'つぎへ！' : 'けっかをみる！';
         $('next-btn').classList.add('show');
     } else {
-        playSound('wrong'); area.textContent = 'ちがうよ！もういちど かんがえてみよう🤔'; area.className = 'retry';
+        area.textContent = 'ちがうよ！もういちど かんがえてみよう🤔'; area.className = 'retry';
     }
 }
 function showFinishScreen() { playSound('finish'); $('play-screen').hidden = true; $('finish-screen').hidden = false; }
