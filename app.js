@@ -237,6 +237,15 @@ $('share-import').onclick = async () => {
     alert('データを読み込みました！' + (dropped ? `\n（https で始まらない画像のURL ${dropped}件は、使えないため外しました）` : ''));
 };
 
+// v1.4: F で全画面の入／切（発表中にタスクバーなどを隠す）。パスタとつないだページの中では、そのページごと全画面にする。
+function toggleFullscreen() {
+    if (window.parent !== window) { try { window.parent.__napoliFullscreen(); } catch { window.parent.postMessage({ napoli: 'fullscreen' }, '*'); } return; }
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else document.documentElement.requestFullscreen?.().catch(() => {});
+}
+window.addEventListener('keydown', e => {
+    if (e.repeat || e.target?.closest?.('input, select, textarea')) return;
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
+});
 window.addEventListener('keydown', e => {
     if (tab !== 'game' || e.repeat || e.target?.closest?.('input, select, textarea')) return;
     const k = e.key === 'Enter' ? 'red' : (e.key === ' ' || e.code === 'Space') ? 'yellow' : e.key === 'Shift' ? 'green' : null;
