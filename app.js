@@ -245,7 +245,52 @@ function toggleFullscreen() {
 window.addEventListener('keydown', e => {
     if (e.repeat || e.target?.closest?.('input, select, textarea')) return;
     if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
+    if (e.key === 'm' || e.key === 'M') { e.preventDefault(); Bgm.toggle(); }
 });
+
+// ---------- v1.5 BGM：新しく作った曲「たべもの なかまは なにいろ？」（quiz-bgm.mp3、51.4秒でくり返す） ----------
+// ブラウザは、画面にふれるかキーを押すまで音を出さない。その時から鳴る。発表のページの中では、クイズの画面に来た時だけ鳴る。
+const Bgm = (() => {
+    const LOOP = 51.428571, VOL = 0.22, KEY = 'napoli-quiz-bgm';
+    let buf = null, loading = null, playing = null, away = window.parent !== window;
+    let on = true; try { on = localStorage.getItem(KEY) !== 'off'; } catch { }
+    async function bytes() {
+        if (window.__QUIZ_BGM) { const b = atob(window.__QUIZ_BGM), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; }
+        const r = await fetch('quiz-bgm.mp3?v=1.5'); if (!r.ok) throw new Error('bgm ' + r.status); return r.arrayBuffer();
+    }
+    function load() { if (!loading) loading = bytes().then(a => audioContext.decodeAudioData(a)).then(b => (buf = b)).catch(() => null); return loading; }
+    function render() { const b = $('bgm-btn'); if (b) { b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '♪ BGM' : '♪ BGM 切'; } }
+    async function start() {
+        if (!on || away || playing) return;
+        try { initAudio(); } catch { return; }
+        audioContext.resume().catch(() => { });
+        await load();
+        if (!buf || !on || away || playing) return;
+        const src = audioContext.createBufferSource(), g = audioContext.createGain(), t = audioContext.currentTime;
+        src.buffer = buf; src.loop = true; src.loopStart = 0; src.loopEnd = Math.min(LOOP, buf.duration);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(VOL, t + 1.2);
+        src.connect(g); g.connect(audioContext.destination); src.start(); playing = { src, g };
+    }
+    function stop(s = 1) {
+        if (!playing) return; const { src, g } = playing, t = audioContext.currentTime; playing = null;
+        g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + s);
+        try { src.stop(t + s + .05); } catch { }
+    }
+    // ふれた・押した時に音を出せるようにする（まだ鳴っていなければ始める）。
+    for (const type of ['pointerdown', 'keydown']) window.addEventListener(type, () => { if (audioContext) audioContext.resume().catch(() => { }); start(); }, true);
+    window.addEventListener('message', e => {
+        if (!e.data || typeof e.data !== 'object') return;
+        if (e.data.napoli === 'away') { away = true; stop(1.2); }
+        else if (e.data.napoli === 'here') { away = false; start(); }
+    });
+    render(); start();
+    return {
+        toggle() { on = !on; try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { } render(); if (on) start(); else stop(.4); },
+        playing: () => !!playing && audioContext?.state === 'running'
+    };
+})();
+window.__quizBgm = Bgm;
+$('bgm-btn').onclick = e => { Bgm.toggle(); e.currentTarget.blur(); };
 window.addEventListener('keydown', e => {
     if (tab !== 'game' || e.repeat || e.target?.closest?.('input, select, textarea')) return;
     const k = e.key === 'Enter' ? 'red' : (e.key === ' ' || e.code === 'Space') ? 'yellow' : e.key === 'Shift' ? 'green' : null;
