@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f5eddf">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>キッチンナポリ えいようクイズ</title>
-<link rel="stylesheet" href="style.css?v=1.5">
+<link rel="stylesheet" href="style.css?v=1.6">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -34,7 +34,7 @@
         </div>
         <p id="start-count" class="start-count"></p>
         <button id="start-btn" class="primary start-btn">はじめる <span>▶</span></button>
-        <div id="start-key" class="finish-key">（Enter・Space・Shift でも はじまるよ）</div>
+        <div id="start-key" class="finish-key">（Enter・Space・Shift・Ctrl でも はじまるよ）</div>
     </div>
 
     <div id="play-screen" class="play" hidden>
@@ -62,7 +62,7 @@
                 <button class="judge-btn btn-green" data-color="green">
                     <img id="icon-img-green" class="button-icon" alt="みどりのイラスト">
                     <span class="judge-text"><span class="judge-name">みどり</span><span class="role-hint">（からだをまもる）</span></span>
-                    <span class="key-hint">Shift</span>
+                    <span class="key-hint">Shift・Ctrl</span>
                 </button>
             </div>
             <button id="next-btn" class="primary">つぎへ！</button>
@@ -127,6 +127,6 @@
 
 </main>
 
-<script src="app.js?v=1.5"></script>
+<script src="app.js?v=1.6"></script>
 </body>
 </html>

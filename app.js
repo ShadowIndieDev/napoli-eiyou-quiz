@@ -118,7 +118,7 @@ function initGame() {
     remainingFoods = [...active];
     nextQuestion();
 }
-// v1.3 開始画面：タイトル・3つのなかま・問題の数。「はじめる」かEnter・Space・Shiftで1問目へ。
+// v1.3 開始画面：タイトル・3つのなかま・問題の数。「はじめる」かEnter・Space・Shift（v1.6 から Ctrl も）で1問目へ。
 function showStart() {
     applyIcons();
     questionHistory = []; currentAnswered = false; currentFood = null; remainingFoods = [];
@@ -293,7 +293,7 @@ window.__quizBgm = Bgm;
 $('bgm-btn').onclick = e => { Bgm.toggle(); e.currentTarget.blur(); };
 window.addEventListener('keydown', e => {
     if (tab !== 'game' || e.repeat || e.target?.closest?.('input, select, textarea')) return;
-    const k = e.key === 'Enter' ? 'red' : (e.key === ' ' || e.code === 'Space') ? 'yellow' : e.key === 'Shift' ? 'green' : null;
+    const k = e.key === 'Enter' ? 'red' : (e.key === ' ' || e.code === 'Space') ? 'yellow' : (e.key === 'Shift' || e.key === 'Control') ? 'green' : null;
     if (!k) return;
     if (!$('start-screen').hidden) { e.preventDefault(); if (!$('start-btn').disabled) initGame(); return; }
     if (!$('finish-screen').hidden) { e.preventDefault(); initGame(); return; }
